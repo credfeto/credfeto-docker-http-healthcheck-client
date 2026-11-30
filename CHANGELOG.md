@@ -79,7 +79,7 @@ Releases that have at least been deployed to staging, BUT NOT necessarily releas
 - Target .NET 11 with runtime-async enabled for both the client and the tests
 - SDK - Updated DotNet SDK to 11.0.100
 ### Removed
-- Removed Microsoft.Extensions.Logging.Abstractions package reference, now provided by the .NET 11 shared framework
+- Removed Microsoft.Extensions.Logging.Abstractions reference, now in the .NET 11 shared framework
 
 ## [0.0.84] - 2026-11-03
 ### Changed
@@ -121,7 +121,7 @@ Releases that have at least been deployed to staging, BUT NOT necessarily releas
 
 ## [0.0.79] - 2026-09-14
 ### Fixed
-- Fixed CI build failures surfaced by FunFair.BuildCheck's latest rules (missing PackageReference IncludeAssets, legacy xunit.v3.mtp-v2 test host package) and two pre-existing Roslyn analyzer errors in the test project
+- Fixed CI build failures from FunFair.BuildCheck's latest rules and two test project analyzer errors
 ### Changed
 - Dependencies - Updated Credfeto.Enumeration to 1.2.154.2267
 - Dependencies - Updated CSharpIsNullAnalyzer to 0.2.19
@@ -152,10 +152,10 @@ Releases that have at least been deployed to staging, BUT NOT necessarily releas
 
 ## [0.0.75] - 2026-07-15
 ### Fixed
-- HealthCheckClient now sets an explicit HttpClient timeout (default 10s, overridable via a new ExecuteAsync timeout parameter) so a hung health-check endpoint fails fast instead of stalling for up to 100s
+- HealthCheckClient sets an explicit HttpClient timeout (default 10s, overridable) to fail fast
 ### Changed
-- Use HttpCompletionOption.ResponseHeadersRead in ExecuteWithClientAsync to avoid buffering the full response body when only the status code is needed
-- Compute the sanitised health-check URI lazily, only when logging a failure, instead of unconditionally on every request
+- Use HttpCompletionOption.ResponseHeadersRead in ExecuteWithClientAsync to avoid buffering the body
+- Compute the sanitised health-check URI lazily, only when logging a failure
 - Dependencies - Updated FunFair.CodeAnalysis to 7.2.7.2152
 - Dependencies - Updated Meziantou.Analyzer to 3.0.122
 - Dependencies - Updated SonarAnalyzer.CSharp to 10.29.0.143774
